@@ -1,24 +1,29 @@
-# HiSilicon-Development 固件与内核更新发布站
+# HiSilicon-Development 线刷包发布站
 
-[所有下载与更新记录（Releases）](https://github.com/HiSilicon-Development/firmware/releases) · [扩展组件（FFmpeg 9.1 / OSCam / Kodi 22）](https://github.com/HiSilicon-Development/extra)
+[全量线刷包（`debian-13.8-6.18.70-20261221`）](https://github.com/HiSilicon-Development/firmware/releases/tag/debian-13.8-6.18.70-20261221) · [官方签名 APT 仓库（内核更新 / 头文件 / 组件）](https://github.com/HiSilicon-Development/repo)
 
-本仓库 Git 分支仅保留说明文档，所有**全量刷机包**与**在线内核更新包**均发布于 [Releases](https://github.com/HiSilicon-Development/firmware/releases)。
+本仓库仅发布各机型**全量线刷包**（[Releases](https://github.com/HiSilicon-Development/firmware/releases)）。内核更新包与 `linux-headers` 均已统一迁移至官方签名 APT 仓库 [`HiSilicon-Development/repo`](https://github.com/HiSilicon-Development/repo)。
 
-## 当前支持平台（Linux 6.18.67 / Debian 13.8）
+## 当前支持平台（Debian 13.8 / Linux 6.18.70）
 
-| 平台 SoC | 支持机型 | 全量刷机包 | 在线内核更新与 Headers |
+| 平台 SoC | 支持机型 | 全量线刷包 | APT 内核更新包 |
 | --- | --- | --- | --- |
-| **Hi3798CV200** | 歌华 DVB-IP1001 / 1002 / 1004（MxL214 & R858） / 1006 | [`debian-13.8-6.18.67-dvbip-20261214`](https://github.com/HiSilicon-Development/firmware/releases/tag/debian-13.8-6.18.67-dvbip-20261214)（集成 DVB-IP 控制台 + Kodi 22 + TvHeadend + OSCam + HiVXE-FFmpeg） | [`kernel-6.18.67-dvbip-20261214`](https://github.com/HiSilicon-Development/firmware/releases/tag/kernel-6.18.67-dvbip-20261214)（含纯 GCC Headers 与可选控制台） |
-| **Hi3798MV310** | 烽火 HG680-KA / HG680-KB | [`debian-13.8-6.18.67`](https://github.com/HiSilicon-Development/firmware/releases/tag/debian-13.8-6.18.67)（HiTool + `hg680ka-idgen.exe`） | [`kernel-6.18.67`](https://github.com/HiSilicon-Development/firmware/releases/tag/kernel-6.18.67)（`update-hg680k*.tar.gz`） |
-| **GK6323V100C** | 中移 CM311-5S-ZG | [`debian-13.8-6.18.67`](https://github.com/HiSilicon-Development/firmware/releases/tag/debian-13.8-6.18.67)（HiTool + `cm311-5s-idgen.exe`） | [`kernel-6.18.67`](https://github.com/HiSilicon-Development/firmware/releases/tag/kernel-6.18.67)（`update-cm311-5s-*.tar.gz`） |
-| **MStar MSO9385** | 中移 CM311-3 | [`debian-13.8-6.18.67`](https://github.com/HiSilicon-Development/firmware/releases/tag/debian-13.8-6.18.67)（U 盘 `MstarUpgrade_ANP.bin`） | [`kernel-6.18.67`](https://github.com/HiSilicon-Development/firmware/releases/tag/kernel-6.18.67)（`update-cm311-3-*.tar.gz`） |
+| **Hi3798CV200** | 歌华 DVB-IP1001 / 1002 / 1004（MxL214 & R858） / 1006 | HiTool（带硬件 ID 生成工具） | `dvbip-kernel-100*` |
+| **Hi3798MV310** | 烽火 HG680-KA / HG680-KB | HiTool（带 `hg680ka-idgen.exe`） | `histb-kernel-hg680k*` |
+| **GK6323V100C** | 中移 CM311-5S-ZG | HiTool（带 `cm311-5s-idgen.exe`） | `linux-kernel-cm311-5s` |
+| **MStar MSO9385** | 中移 CM311-3 | 暂未附带 `MstarUpgrade_ANP.bin` 全量包 | `linux-kernel-cm311-3` |
 
-## 扩展组件兼容说明（[`HiSilicon-Development/extra`](https://github.com/HiSilicon-Development/extra/releases/tag/2026.12.14)）
+## 更新日志
 
-- **HiVXE FFmpeg 9.1**（`GLIBC <= 2.35`）与 **OSCam（SCI + PCSC + libusb）**（`GLIBC <= 2.34`）完整兼容 **Debian 12（bookworm）与 Debian 13（trixie）ARM64**。
-- **Kodi 22（Piers）** 独立安装包适用于 **Debian 13（trixie）ARM64**（已包含 APT `-1` 防覆盖锁定与 ALSA HDMI 直通配置）。
+### 2026-12-21（`debian-13.8-6.18.70-20261221`）
+
+- **全量线刷包**：发布 Debian 13.8 + Linux `6.18.70` 全量线刷包（`DVBIP-1001` / `1002` / `1004` 双高频头 / `1006` / `HG680-KA` / `HG680-KB` / `CM311-5S-ZG`），均预置官方签名 APT 源 [`HiSilicon-Development/repo`](https://github.com/HiSilicon-Development/repo) 并修正各机型默认主机名。
+- **发布职责拆分**：本仓库仅保留全量线刷包；在线内核更新与 `linux-headers-6.18.70-*_arm64.deb` 全部统一通过 [`HiSilicon-Development/repo`](https://github.com/HiSilicon-Development/repo) 分发与升级。
+- **DVBIP\* 组件与隔离**：`dvbip-panel` 更新为模块化 ARM64 Cython 双 ABI 二进制包（兼容 Debian 12 Python 3.11 / Debian 13 Python 3.13）；`dvbip-kodi22` 更新 GBM 二进制及 4 个内置插件与 `repository.dvbip`；`dvbip-firmware` 不含 SuperDVB 固件；所有 `dvbip-*` 仅限歌华 `DVBIP-1001 / 1002 / 1004 / 1006` 安装。
+- **非 DVBIP\* 机型**：`HG680-KA / HG680-KB / CM311-5S-ZG` 线刷包不含任何 `dvbip-*` 与 DVB 固件；`HG680-KA` 内置 MT7668 Wi-Fi/BT 固件。
+- **CM311-3 说明**：本版暂未附带 `MstarUpgrade_ANP.bin` 全量包；已刷机系统请通过 [`HiSilicon-Development/repo`](https://github.com/HiSilicon-Development/repo) 安装/更新 `linux-kernel-cm311-3` 与 `linux-headers-6.18.70-cm311-3`。
 
 ## 说明
 
-- 发布对应开源源码：内核 [`linux-6.18.y`](https://github.com/HiSilicon-Development/linux-6.18.y) @ `2d64df316db7`（DVBIP-100* 2026-12-14）/ `9a3ab8951c83`（四平台 2026-12-07）、[`FFmpeg`](https://github.com/HiSilicon-Development/FFmpeg) @ `fbf8c96cd9`、开源 EL3 [`trusted-firmware-a`](https://github.com/HiSilicon-Development/trusted-firmware-a) @ `60bbf104e6`。GitHub 自动生成的本仓库源码压缩包不是内核对应源码。
-- 在线内核更新包仅用于匹配的 Linux 分区布局；从 6.12.y 升级至 6.18.y 并重启进入新内核后，建议按更新脚本提示执行 `--cleanup-obsolete` 清理已内置进内核的旧 VDEC 固件。
+- 发布对应开源源码：内核 [`linux-6.18.y`](https://github.com/HiSilicon-Development/linux-6.18.y) @ `80ada73d9d57`、开源 EL3 [`trusted-firmware-a`](https://github.com/HiSilicon-Development/trusted-firmware-a) @ `60bbf104e6`、构建脚本 [`build`](https://github.com/HiSilicon-Development/build) @ `9d27eff` / [`manifest`](https://github.com/HiSilicon-Development/manifest) @ `32317f9`、管理面板 [`dvbip-panel`](https://github.com/HiSilicon-Development/dvbip-panel) @ `c382851`。GitHub 自动生成的本仓库源码压缩包不是内核对应源码。
+- 全量刷机包中的原厂引导组件与非开源固件许可独立；设备身份数据（MAC/SN）绝不随包分发。
