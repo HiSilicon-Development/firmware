@@ -21,6 +21,19 @@
 - **CM311-3**：解压出 `MstarUpgrade_ANP.bin` 放至 FAT32 U 盘根目录进行免拆自动刷机（会清空原有系统数据，保留原厂 `MBOOT` / `MPOOL` 与 MAC/SN）。
 - 所有完整线刷包均已预置官方软件源，开机即可通过 `apt` 在线更新；设备身份数据（MAC/SN）绝不随包分发。
 
+## 已装系统在线热更新（免重新线刷）
+
+已经刷入本组织 Debian 12 / 13 系统的设备，后续更新**无需再下载本仓库的完整线刷包或 U 盘包**，直接通过官方 APT 软件源在线热更新，保留全部用户数据与配置：
+
+```bash
+sudo apt update && sudo apt upgrade
+sudo reboot
+```
+
+- **首次接入软件源 / 核对各机型内核包名**：请查看 [`HiSilicon-Development/repo`](https://github.com/HiSilicon-Development/repo)。
+- **每次热更新内容说明**：请查看 [`repo` Releases](https://github.com/HiSilicon-Development/repo/releases)。
+- **安全与回滚**：内核更新前会自动校验设备型号与分区容量并备份上一版内核至 `/var/backups/dvbip-kernel/prev/`，写入后执行 SHA-256 回读校验；异常时歌华设备可执行 `sudo dvbip-rollback && sudo reboot` 一键回滚。
+
 ## 对应开源源码
 
 - 内核：[`linux-6.18.y`](https://github.com/HiSilicon-Development/linux-6.18.y)（`6.18.y` 分支）
